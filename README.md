@@ -1,7 +1,6 @@
 # Telco Customer Churn Prediction
 
 **CS-13410 Introduction to Machine Learning — Semester Project (Fall 2026)**
-
 The University of Lahore · Department of Computer Science & IT · BSCS
 
 ## Group Members
@@ -27,9 +26,10 @@ Telecom companies lose revenue when customers cancel their subscriptions (**chur
 ## Repository Structure
 | File | Description |
 |---|---|
-| `Telco_Churn_Project.ipynb` | Main project notebook (Part 1: data preparation · Part 2: Naive Bayes vs decision tree) |
+| `Telco_Churn_Project.ipynb` | Main project notebook (Parts 1–3: data preparation, baselines, tuned ensembles) |
 | `Part1_Project_Proposal.docx` | One-page project proposal |
 | `Part2_Comparison_Writeup.docx` | Part 2 half-page model comparison |
+| `Part3_Progress_Report.docx` | Part 3 mid-semester progress report |
 | `Telco-Customer-Churn.csv` | Raw dataset |
 
 ## Project Progress
@@ -37,7 +37,7 @@ Telecom companies lose revenue when customers cancel their subscriptions (**chur
 |---|---|---|
 | Part 1 | Data understanding, preprocessing and leakage-free pipeline | ✅ Done |
 | Part 2 | Naive Bayes vs. decision tree baseline | ✅ Done |
-| Part 3 | Ensembles, regularisation and hyperparameter tuning | ⏳ Upcoming |
+| Part 3 | Ensembles, regularisation and hyperparameter tuning | ✅ Done |
 | Part 4 | Neural network, clustering, interpretability and fairness | ⏳ Upcoming |
 | Part 5 | Final notebook, report and viva | ⏳ Upcoming |
 
@@ -54,9 +54,14 @@ Telecom companies lose revenue when customers cancel their subscriptions (**chur
 - Decision tree: ROC-AUC 0.830, F1 0.612. Naive Bayes: ROC-AUC 0.825, F1 0.595 (higher recall, but lower precision).
 - Hand-worked information gain and Gini calculation on 20 sampled customers, checked with code.
 
+## Part 3 Summary
+- Random Forest, AdaBoost, XGBoost and Elastic Net logistic regression, each tuned with `RandomizedSearchCV` (30 settings × 5-fold CV).
+- Held-out test ROC-AUC: XGBoost 0.847 (selected), Random Forest 0.846, Elastic Net LR 0.845, AdaBoost 0.836 (Part 2 tree: 0.836).
+- Lasso set 30 of 44 coefficients to zero; tuning fixed the overfitting of the default Random Forest and XGBoost.
+
 ## How to Run
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+pip install numpy pandas matplotlib seaborn scikit-learn xgboost jupyter
 jupyter notebook Telco_Churn_Project.ipynb
 ```
 Keep `Telco-Customer-Churn.csv` in the same folder as the notebook. If it is missing, the notebook downloads it automatically.
